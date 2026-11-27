@@ -1,0 +1,26 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor and IDE settings
+.vscode/
+.idea/
+*.sublime-workspace
+*.swp
+*.swo
+
+# Temporary and log files
+*.tmp
+*.temp
+*.log
+~$*
+
+# Local environment and generated files
+.env
+.env.*
+!.env.example
+coverage/
+dist/
+build/
+

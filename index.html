@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Manage student registrations and records for Erkab Skill Training Organization.">
+  <title>Student Registration &amp; Management System | Erkab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Erkab dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40"><path d="M20 3 36 12v16L20 37 4 28V12L20 3Z" fill="currentColor"/><path d="M13 26V14h3.2l7.8 7.3V14h3v12h-3l-8-7.5V26h-3Z" fill="#fff"/></svg>
+        </span>
+        <span class="brand-copy"><strong>erkab</strong><small>SKILL TRAINING</small></span>
+      </a>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#dashboard" data-section="dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="11" width="7" height="10" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-link" href="#students" data-section="students">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6m3-3h-6"/></svg>
+          <span>All students</span><span class="nav-count" id="navStudentCount">0</span>
+        </a>
+        <a class="nav-link" href="#register" data-section="register">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>
+          <span>Register student</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-help">
+        <span class="help-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.4 1.6c-1.1 1-2 1.2-2 2.9M12 17h.01"/></svg>
+        </span>
+        <strong>Need a hand?</strong>
+        <p>Keep student records organized and up to date.</p>
+        <a href="#about">About this system <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="sidebar-footer"><span class="status-dot"></span> Local workspace <span class="version">v1.0</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuToggle" type="button" aria-label="Open navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="breadcrumb"><span>Erkab Academy</span><span class="crumb-separator">/</span><strong id="currentPageName">Dashboard</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <span class="topbar-divider"></span>
+          <div class="admin-profile">
+            <span class="avatar admin-avatar">EA</span>
+            <span class="admin-name"><strong>Academy Admin</strong><small>Administrator</small></span>
+          </div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="page-section active-section" id="dashboard">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow">OVERVIEW</p>
+              <h1>Good day, Academy Admin <span aria-hidden="true">✦</span></h1>
+              <p class="page-subtitle">Here’s what’s happening with your student community.</p>
+            </div>
+            <button class="button button-primary" type="button" data-navigate="register">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>
+              Register a student
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon icon-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M20 8v6m3-3h-6"/></svg></span><span class="stat-tag">ALL TIME</span></div>
+              <p class="stat-label">Total students</p><div class="stat-value" id="totalStudents">0</div><p class="stat-note">Registered in the system</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span class="stat-tag">AVAILABLE</span></div>
+              <p class="stat-label">Active courses</p><div class="stat-value" id="activeCourses">0</div><p class="stat-note">Courses with registrations</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon icon-orange"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-3-3.87M4 21v-2a4 4 0 0 1 3-3.87"/><circle cx="12" cy="7" r="4"/><path d="M16 3.13a4 4 0 0 1 0 7.75M8 3.13a4 4 0 0 0 0 7.75"/></svg></span><span class="stat-tag">STUDENTS</span></div>
+              <p class="stat-label">Male students</p><div class="stat-value" id="maleStudents">0</div><p class="stat-note">Across all departments</p>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon icon-pink"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M12 13v8m-4-4h8"/></svg></span><span class="stat-tag">STUDENTS</span></div>
+              <p class="stat-label">Female students</p><div class="stat-value" id="femaleStudents">0</div><p class="stat-note">Across all departments</p>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel course-panel">
+              <div class="panel-heading"><div><p class="eyebrow">ENROLLMENT</p><h2>Students by course</h2></div><a class="text-link" href="#students" data-navigate="students">View all <span aria-hidden="true">→</span></a></div>
+              <div class="course-stats" id="courseStats"><div class="empty-inline">Course statistics will appear once students are registered.</div></div>
+            </section>
+            <section class="panel gender-panel">
+              <div class="panel-heading"><div><p class="eyebrow">COMMUNITY</p><h2>Student mix</h2></div><span class="chart-caption">By gender</span></div>
+              <div class="gender-content">
+                <div class="donut-chart" id="genderChart"><div class="donut-center"><strong id="genderTotal">0</strong><span>students</span></div></div>
+                <div class="gender-legend">
+                  <div><span class="legend-dot male-dot"></span><span>Male</span><strong id="malePercent">0%</strong></div>
+                  <div><span class="legend-dot female-dot"></span><span>Female</span><strong id="femalePercent">0%</strong></div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel recent-panel">
+            <div class="panel-heading"><div><p class="eyebrow">LATEST ADDITIONS</p><h2>Recently registered</h2></div><a class="text-link" href="#students" data-navigate="students">See all students <span aria-hidden="true">→</span></a></div>
+            <div class="recent-students" id="recentStudents"><div class="empty-state compact-empty"><span class="empty-illustration">✦</span><strong>No students yet</strong><p>New registrations will show up here.</p><button class="button button-secondary button-small" type="button" data-navigate="register">Add your first student</button></div></div>
+          </section>
+        </section>
+
+        <section class="page-section" id="students">
+          <div class="welcome-row">
+            <div><p class="eyebrow">DIRECTORY</p><h1>All students</h1><p class="page-subtitle">Browse, search, and manage your student records.</p></div>
+            <button class="button button-primary" type="button" data-navigate="register"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14m-7-7h14"/></svg>Register a student</button>
+          </div>
+          <section class="panel directory-panel">
+            <div class="directory-toolbar">
+              <div class="directory-title"><div><h2>Student directory</h2><p><span id="directoryCount">0 students</span> registered</p></div></div>
+              <div class="filter-controls">
+                <label class="search-box" for="studentSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="studentSearch" type="search" placeholder="Search students..." autocomplete="off"></label>
+                <label class="select-wrap"><span class="visually-hidden">Filter by course</span><select id="courseFilter"><option value="">All courses</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></label>
+                <label class="select-wrap"><span class="visually-hidden">Filter by department</span><select id="departmentFilter"><option value="">All departments</option></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></label>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="student-table">
+                <thead><tr><th>STUDENT</th><th>STUDENT ID</th><th>COURSE</th><th>DEPARTMENT</th><th>REGISTERED</th><th class="actions-heading">ACTIONS</th></tr></thead>
+                <tbody id="studentTableBody"></tbody>
+              </table>
+              <div class="empty-state table-empty" id="tableEmpty"><span class="empty-illustration">⌕</span><strong>No students found</strong><p>Try changing your search or filters, or register a new student.</p></div>
+            </div>
+            <div class="table-footer"><span id="tableResults">Showing 0 students</span><button class="clear-filters" id="clearFilters" type="button">Clear filters</button></div>
+          </section>
+        </section>
+
+        <section class="page-section" id="register">
+          <div class="welcome-row register-welcome">
+            <div><p class="eyebrow">STUDENT INTAKE</p><h1 id="formPageTitle">Register a student</h1><p class="page-subtitle" id="formPageSubtitle">Add a new student to the Erkab training community.</p></div>
+            <button class="button button-quiet" type="button" data-navigate="students"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Back to directory</button>
+          </div>
+          <div class="form-layout">
+            <section class="panel form-panel">
+              <div class="form-heading"><span class="form-step">01</span><div><h2>Personal information</h2><p>Tell us a little about the student.</p></div></div>
+              <form id="studentForm" novalidate>
+                <input type="hidden" id="editingStudentId">
+                <div class="photo-upload-row">
+                  <div class="photo-preview" id="photoPreview" aria-label="Student photo preview"><span id="photoInitials">+</span></div>
+                  <div class="photo-upload-copy"><strong>Student photograph <span class="optional-label">Optional</span></strong><p>JPG, PNG or WebP. Maximum file size: 2 MB.</p><label class="button button-secondary button-small upload-button" for="photoInput">Upload photo<input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" hidden></label><button class="remove-photo" id="removePhoto" type="button" hidden>Remove</button></div>
+                </div>
+                <div class="form-grid">
+                  <label class="field full-field"><span>Full name <b>*</b></span><input id="fullName" name="fullName" type="text" placeholder="e.g. Samira Ahmed" autocomplete="name" required><small class="field-error" id="fullNameError"></small></label>
+                  <label class="field"><span>Gender <b>*</b></span><span class="select-field"><select id="gender" name="gender" required><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option><option value="Other">Prefer not to say / Other</option></select></span><small class="field-error" id="genderError"></small></label>
+                  <label class="field"><span>Age <b>*</b></span><input id="age" name="age" type="number" min="1" max="120" placeholder="e.g. 21" required><small class="field-error" id="ageError"></small></label>
+                  <label class="field"><span>Phone number <b>*</b></span><input id="phone" name="phone" type="tel" placeholder="e.g. +251 91 234 5678" autocomplete="tel" required><small class="field-error" id="phoneError"></small></label>
+                  <label class="field"><span>Email address <b>*</b></span><input id="email" name="email" type="email" placeholder="e.g. samira@email.com" autocomplete="email" required><small class="field-error" id="emailError"></small></label>
+                  <label class="field full-field"><span>Address <b>*</b></span><input id="address" name="address" type="text" placeholder="City, area or full address" autocomplete="street-address" required><small class="field-error" id="addressError"></small></label>
+                </div>
+                <div class="form-heading section-heading"><span class="form-step">02</span><div><h2>Training information</h2><p>Choose the student’s course and department.</p></div></div>
+                <div class="form-grid">
+                  <label class="field"><span>Course <b>*</b></span><span class="select-field"><select id="course" name="course" required><option value="">Select course</option><option>Web Development</option><option>Graphic Design</option><option>Digital Marketing</option><option>Data Analytics</option><option>Mobile App Development</option><option>Computer Basics</option><option>UI/UX Design</option><option>Other</option></select></span><small class="field-error" id="courseError"></small></label>
+                  <label class="field"><span>Department <b>*</b></span><span class="select-field"><select id="department" name="department" required><option value="">Select department</option><option>Technology</option><option>Creative Arts</option><option>Business</option><option>General Studies</option><option>Other</option></select></span><small class="field-error" id="departmentError"></small></label>
+                  <label class="field"><span>Registration date <b>*</b></span><input id="registrationDate" name="registrationDate" type="date" required><small class="field-error" id="registrationDateError"></small></label>
+                  <label class="field"><span>Student ID <span class="optional-label">Optional</span></span><input id="studentId" name="studentId" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 2026001" maxlength="40"><small class="field-hint">Enter an ID, or leave blank to generate one automatically.</small></label>
+                </div>
+                <div class="form-actions"><span class="required-note"><b>*</b> Required fields</span><div><button class="button button-quiet" id="cancelEdit" type="button" hidden>Cancel</button><button class="button button-primary" id="submitStudent" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Save student record</span></button></div></div>
+              </form>
+            </section>
+            <aside class="form-aside">
+              <div class="tip-card"><div class="tip-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 4h4m-2-20a7 7 0 0 0-4 12.75c.6.4 1 1 1 1.75h6c0-.75.4-1.35 1-1.75A7 7 0 0 0 12 2Z"/></svg></div><h3>Registration tip</h3><p>Double-check the student's contact information so your team can reach them about their training.</p></div>
+              <div class="privacy-card"><span class="privacy-lock">⌑</span><strong>Your data stays on this device</strong><p>Student records are saved locally in this browser. They are not sent to a server.</p></div>
+            </aside>
+          </div>
+        </section>
+        <footer class="page-footer" id="about"><span>© <span id="currentYear"></span> Erkab Skill Training Organization</span><span>Student Registration &amp; Management System</span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-backdrop" id="studentModal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="modal-close icon-button" id="closeModal" type="button" aria-label="Close student details"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 6-12 12M6 6l12 12"/></svg></button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+</body>
+</html>
